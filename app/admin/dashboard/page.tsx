@@ -45,10 +45,12 @@ export default function AdminDashboard() {
 
   const fetchWaitlistData = async () => {
     try {
-      const response = await fetch("/api/waitlist")
+      const response = await fetch("/api/admin/dashboard")
       const data = await response.json()
       if (data.success) {
         setWaitlistData(data.data || [])
+      } else {
+        console.error("Failed to fetch data:", data.error)
       }
     } catch (error) {
       console.error("Error fetching waitlist data:", error)
@@ -72,7 +74,7 @@ export default function AdminDashboard() {
         const url = window.URL.createObjectURL(blob)
         const a = document.createElement("a")
         a.href = url
-        a.download = `rustci-waitlist-${new Date().toISOString().split("T")[0]}.json`
+        a.download = `valkoreci-waitlist-${new Date().toISOString().split("T")[0]}.json`
         document.body.appendChild(a)
         a.click()
         window.URL.revokeObjectURL(url)
@@ -118,7 +120,7 @@ export default function AdminDashboard() {
         <div className="container mx-auto px-4 py-4">
           <div className="flex items-center justify-between">
             <div>
-              <h1 className="text-2xl font-bold text-foreground">RustCI & Valkyrie Admin</h1>
+              <h1 className="text-2xl font-bold text-foreground">ValkoreCI Admin</h1>
               <p className="text-muted-foreground">Investor Waitlist Dashboard</p>
             </div>
             <div className="flex items-center gap-2">

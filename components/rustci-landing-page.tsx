@@ -73,7 +73,7 @@ export default function RustCILandingPage() {
               <div className="h-8 w-8 rounded bg-gradient-to-br from-cyan-400 to-purple-500 flex items-center justify-center">
                 <Cpu className="h-5 w-5 text-white" />
               </div>
-              <span className="font-serif font-bold text-xl">RustCI & Valkyrie</span>
+              <span className="font-serif font-bold text-xl">ValkoreCI</span>
             </div>
             <nav className="hidden md:flex items-center space-x-8">
               <a href="#vision" className="text-slate-300 hover:text-cyan-400 transition-colors">
@@ -95,12 +95,6 @@ export default function RustCILandingPage() {
                 onClick={() => setIsWaitlistOpen(true)}
               >
                 Interested? Fill Form
-              </Button>
-              <Button
-                size="sm"
-                className="bg-gradient-to-r from-cyan-400 to-purple-500 hover:from-cyan-500 hover:to-purple-600"
-              >
-                Start Trial
               </Button>
             </nav>
           </div>
@@ -132,10 +126,10 @@ export default function RustCILandingPage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.4 }}
             >
-              RustCI combines HFT-grade performance with 10 AI agents that write Dockerfiles, generate Helm charts, optimize pipelines, heal failures, and integrate seamlessly into Jenkins or GitHub Actions.
+              ValkoreCI combines HFT-grade performance with 10 AI agents that write Dockerfiles, generate Helm charts, optimize pipelines, heal failures, and integrate seamlessly into Jenkins or GitHub Actions.
             </motion.p>
             <motion.div
-              className="flex flex-col sm:flex-row gap-4 justify-center"
+              className="flex justify-center"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.6 }}
@@ -151,17 +145,8 @@ export default function RustCILandingPage() {
                     animate={{ scale: [1, 1.2, 1] }}
                     transition={{ duration: 2, repeat: Number.POSITIVE_INFINITY }}
                   />
-                  Start Free Trial
+                  Express Your Interest
                   <ArrowRight className="ml-2 h-5 w-5" />
-                </Button>
-              </motion.div>
-              <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-                <Button
-                  variant="outline"
-                  size="lg"
-                  className="text-lg px-8 border-cyan-400/50 text-cyan-400 hover:bg-cyan-400/10 bg-transparent"
-                >
-                  View Documentation
                 </Button>
               </motion.div>
             </motion.div>
@@ -180,7 +165,7 @@ export default function RustCILandingPage() {
           >
             <h2 className="font-serif font-bold text-4xl lg:text-5xl mb-6">The CI/CD Problem Solved with AI</h2>
             <p className="text-xl text-slate-300 max-w-3xl mx-auto">
-              Your team wastes 40% of time on CI/CD maintenance. Writing Dockerfiles, managing deployments, debugging failures at 3 AM. RustCI's AI agents handle it automatically.
+              Your team wastes 40% of time on CI/CD maintenance. Writing Dockerfiles, managing deployments, debugging failures at 3 AM. ValkoreCI's AI agents handle it automatically.
             </p>
           </motion.div>
 
@@ -248,12 +233,12 @@ export default function RustCILandingPage() {
           >
             <h2 className="font-serif font-bold text-4xl lg:text-5xl mb-6">Dive Into the Architecture</h2>
             <p className="text-xl text-slate-300 max-w-2xl mx-auto">
-              Experience a journey through RustCI & Valkyrie's revolutionary components
+              Experience a journey through ValkoreCI's revolutionary components
             </p>
           </motion.div>
 
           <div className="space-y-20">
-            {/* RustCI Pipeline */}
+            {/* ValkoreCI Pipeline */}
             <motion.div
               className="grid lg:grid-cols-2 gap-12 items-center"
               initial={{ opacity: 0, scale: 0.8 }}
@@ -262,7 +247,7 @@ export default function RustCILandingPage() {
               viewport={{ once: true }}
             >
               <div>
-                <h3 className="font-serif font-bold text-3xl mb-6 text-cyan-400">RustCI Engine</h3>
+                <h3 className="font-serif font-bold text-3xl mb-6 text-cyan-400">ValkoreCI Engine</h3>
                 <p className="text-slate-300 mb-6 text-lg">
                   Imagine a CI/CD pipeline that thinks in microseconds. Our distributed build system orchestrates
                   parallel workers with sub-100μs precision.
@@ -301,7 +286,7 @@ export default function RustCILandingPage() {
               </motion.div>
             </motion.div>
 
-            {/* Valkyrie Protocol */}
+            {/* Valkore Protocol */}
             <motion.div
               className="grid lg:grid-cols-2 gap-12 items-center"
               initial={{ opacity: 0, scale: 0.8 }}
@@ -330,7 +315,7 @@ export default function RustCILandingPage() {
                 ))}
               </motion.div>
               <div className="order-1 lg:order-2">
-                <h3 className="font-serif font-bold text-3xl mb-6 text-purple-400">Valkyrie Protocol</h3>
+                <h3 className="font-serif font-bold text-3xl mb-6 text-purple-400">Valkore Protocol</h3>
                 <p className="text-slate-300 mb-6 text-lg">
                   Step into the networking core where data flows without friction. Zero-copy messaging meets intelligent
                   traffic management.
@@ -711,7 +696,7 @@ export default function RustCILandingPage() {
           >
             <h2 className="font-serif font-bold text-4xl lg:text-5xl mb-6">Ready to Transform Your CI/CD?</h2>
             <p className="text-xl text-slate-300 mb-8">
-              Join engineering teams shipping faster with RustCI. Start your free trial today or express your interest in our waitlist.
+              Join engineering teams shipping faster with ValkoreCI. Express your interest in our waitlist and be part of the revolution.
             </p>
           </motion.div>
 
@@ -816,7 +801,7 @@ export default function RustCILandingPage() {
                 <div className="h-6 w-6 rounded bg-gradient-to-br from-cyan-400 to-purple-500 flex items-center justify-center">
                   <Cpu className="h-4 w-4 text-white" />
                 </div>
-                <span className="font-serif font-bold text-white">RustCI & Valkyrie</span>
+                <span className="font-serif font-bold text-white">ValkoreCI</span>
               </div>
               <p className="text-sm text-slate-400 mb-4">Building the future of distributed computing infrastructure</p>
               <div className="flex space-x-4">
@@ -921,7 +906,7 @@ export default function RustCILandingPage() {
             </div>
           </div>
           <div className="border-t border-slate-700 mt-8 pt-8 text-center text-sm text-slate-400">
-            © 2024 RustCI & Valkyrie. All rights reserved. • Building the future of distributed computing.
+            © 2024 ValkoreCI. All rights reserved. • Building the future of distributed computing.
           </div>
         </div>
       </motion.footer>
