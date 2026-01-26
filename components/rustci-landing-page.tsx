@@ -618,27 +618,6 @@ export default function RustCILandingPage() {
                 </div>
               </div>
             </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, x: 50 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
-              viewport={{ once: true }}
-              className="text-center"
-            >
-              <RotatingGlobe />
-              <h4 className="font-serif font-bold text-xl mb-4">Global Reach</h4>
-              <div className="grid grid-cols-2 gap-4 text-center">
-                <div>
-                  <AnimatedCounter end={500} suffix="M+" />
-                  <div className="text-slate-400 text-sm">Developers Worldwide</div>
-                </div>
-                <div>
-                  <AnimatedCounter end={85} suffix="%" />
-                  <div className="text-slate-400 text-sm">Cloud Adoption Rate</div>
-                </div>
-              </div>
-            </motion.div>
           </div>
         </div>
       </section>
@@ -662,12 +641,10 @@ export default function RustCILandingPage() {
 
             <div className="space-y-12">
               {[
-                { quarter: "Q1 2024", title: "Core Engine Development", status: "completed", color: "cyan" },
-                { quarter: "Q2 2024", title: "Valkyrie Protocol Alpha", status: "completed", color: "cyan" },
-                { quarter: "Q3 2024", title: "Private Beta Testing", status: "current", color: "purple" },
-                { quarter: "Q4 2024", title: "Public Beta Launch", status: "upcoming", color: "slate" },
-                { quarter: "Q1 2025", title: "Enterprise Features", status: "upcoming", color: "slate" },
-                { quarter: "Q2 2025", title: "Global Availability", status: "upcoming", color: "slate" },
+                { quarter: "Q1 2026", title: "AI Agents Alpha", status: "completed", color: "cyan" },
+                { quarter: "Q2 2026", title: "Jenkins & GitHub Actions Integration", status: "completed", color: "cyan" },
+                { quarter: "Q3 2026", title: "Enterprise Beta & Security Hardening", status: "current", color: "purple" },
+                { quarter: "Q4 2026", title: "Production Launch OR Open Source (if unfunded)", status: "upcoming", color: "slate" },
               ].map((milestone, index) => (
                 <motion.div
                   key={index}
