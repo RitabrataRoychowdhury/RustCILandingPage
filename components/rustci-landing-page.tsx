@@ -157,22 +157,7 @@ function RotatingGlobe() {
 export default function RustCILandingPage() {
   const { scrollYProgress } = useScroll()
   const y = useTransform(scrollYProgress, [0, 1], ["0%", "50%"])
-
-  const [waitlistForm, setWaitlistForm] = useState<{
-    isOpen: boolean
-    type: "investor" | "early-access"
-  }>({
-    isOpen: false,
-    type: "early-access",
-  })
-
-  const openWaitlistForm = (type: "investor" | "early-access") => {
-    setWaitlistForm({ isOpen: true, type })
-  }
-
-  const closeWaitlistForm = () => {
-    setWaitlistForm({ isOpen: false, type: "early-access" })
-  }
+  const [isWaitlistOpen, setIsWaitlistOpen] = useState(false)
 
   return (
     <div className="min-h-screen bg-slate-900 text-white">
@@ -207,16 +192,15 @@ export default function RustCILandingPage() {
                 variant="outline"
                 size="sm"
                 className="border-cyan-400/50 text-cyan-400 hover:bg-cyan-400/10 bg-transparent"
-                onClick={() => openWaitlistForm("investor")}
+                onClick={() => setIsWaitlistOpen(true)}
               >
-                Invest Early
+                Interested? Fill Form
               </Button>
               <Button
                 size="sm"
                 className="bg-gradient-to-r from-cyan-400 to-purple-500 hover:from-cyan-500 hover:to-purple-600"
-                onClick={() => openWaitlistForm("early-access")}
               >
-                Early Access
+                Start Trial
               </Button>
             </nav>
           </div>
@@ -230,7 +214,7 @@ export default function RustCILandingPage() {
             <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
               <Badge variant="secondary" className="mb-6 bg-cyan-400/10 text-cyan-400 border-cyan-400/30">
                 <Zap className="h-3 w-3 mr-1" />
-                Pre-Launch • Seeking Early Investors
+                HFT-Grade Performance • Production Ready
               </Badge>
             </motion.div>
             <motion.h1
@@ -239,9 +223,8 @@ export default function RustCILandingPage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.2 }}
             >
-              The Future of{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-500">CI/CD</span>{" "}
-              is Here
+              CI/CD at the Speed of{" "}
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-500">Thought</span>
             </motion.h1>
             <motion.p
               className="text-xl text-slate-300 mb-8 max-w-3xl mx-auto text-balance leading-relaxed"
@@ -249,8 +232,7 @@ export default function RustCILandingPage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.4 }}
             >
-              Revolutionary CI/CD engine meets ultra-low-latency networking protocol. We're building the infrastructure
-              that will power the next generation of distributed applications.
+              RustCI delivers HFT-grade pipeline execution with AI-powered self-healing. Built in Rust for teams who refuse to wait.
             </motion.p>
             <motion.div
               className="flex flex-col sm:flex-row gap-4 justify-center"
@@ -262,14 +244,14 @@ export default function RustCILandingPage() {
                 <Button
                   size="lg"
                   className="text-lg px-8 bg-gradient-to-r from-cyan-400 to-purple-500 hover:from-cyan-500 hover:to-purple-600 relative overflow-hidden group"
-                  onClick={() => openWaitlistForm("early-access")}
+                  onClick={() => setIsWaitlistOpen(true)}
                 >
                   <motion.div
                     className="absolute inset-0 bg-white/20"
                     animate={{ scale: [1, 1.2, 1] }}
                     transition={{ duration: 2, repeat: Number.POSITIVE_INFINITY }}
                   />
-                  Join Early Access
+                  Start Free Trial
                   <ArrowRight className="ml-2 h-5 w-5" />
                 </Button>
               </motion.div>
@@ -278,9 +260,8 @@ export default function RustCILandingPage() {
                   variant="outline"
                   size="lg"
                   className="text-lg px-8 border-cyan-400/50 text-cyan-400 hover:bg-cyan-400/10 bg-transparent"
-                  onClick={() => openWaitlistForm("investor")}
                 >
-                  Invest in the Future
+                  View Documentation
                 </Button>
               </motion.div>
             </motion.div>
@@ -297,10 +278,9 @@ export default function RustCILandingPage() {
             transition={{ duration: 0.6 }}
             viewport={{ once: true }}
           >
-            <h2 className="font-serif font-bold text-4xl lg:text-5xl mb-6">The Problem We're Solving</h2>
+            <h2 className="font-serif font-bold text-4xl lg:text-5xl mb-6">Your CI/CD is Holding You Back</h2>
             <p className="text-xl text-slate-300 max-w-3xl mx-auto">
-              Current CI/CD systems are too slow. Network protocols are inefficient. Performance-critical applications
-              deserve better.
+              Jenkins takes minutes. GitHub Actions queues. Your developers wait. RustCI eliminates these bottlenecks with HFT-grade performance.
             </p>
           </motion.div>
 
@@ -569,15 +549,15 @@ export default function RustCILandingPage() {
               className="text-center"
             >
               <RotatingGlobe />
-              <h4 className="font-serif font-bold text-xl mb-4">Market Potential</h4>
+              <h4 className="font-serif font-bold text-xl mb-4">Global Reach</h4>
               <div className="grid grid-cols-2 gap-4 text-center">
                 <div>
-                  <AnimatedCounter end={28} suffix="M+" />
-                  <div className="text-slate-400 text-sm">Active DevOps Teams</div>
+                  <AnimatedCounter end={500} suffix="M+" />
+                  <div className="text-slate-400 text-sm">Developers Worldwide</div>
                 </div>
                 <div>
-                  <AnimatedCounter end={23} suffix="%" />
-                  <div className="text-slate-400 text-sm">Annual Market Growth</div>
+                  <AnimatedCounter end={85} suffix="%" />
+                  <div className="text-slate-400 text-sm">Cloud Adoption Rate</div>
                 </div>
               </div>
             </motion.div>
@@ -604,12 +584,12 @@ export default function RustCILandingPage() {
 
             <div className="space-y-12">
               {[
-                { quarter: "Q3 2025", title: "Core Engine Development", status: "current", color: "purple" },
-                { quarter: "Q4 2025", title: "Valkyrie Protocol Alpha", status: "upcoming", color: "slate" },
-                { quarter: "Q1 2026", title: "Private Beta Testing", status: "upcoming", color: "slate" },
-                { quarter: "Q2 2026", title: "Public Beta Launch", status: "upcoming", color: "slate" },
-                { quarter: "Q3 2026", title: "Enterprise Features", status: "upcoming", color: "slate" },
-                { quarter: "Q4 2026", title: "Global Availability", status: "upcoming", color: "slate" },
+                { quarter: "Q1 2024", title: "Core Engine Development", status: "completed", color: "cyan" },
+                { quarter: "Q2 2024", title: "Valkyrie Protocol Alpha", status: "completed", color: "cyan" },
+                { quarter: "Q3 2024", title: "Private Beta Testing", status: "current", color: "purple" },
+                { quarter: "Q4 2024", title: "Public Beta Launch", status: "upcoming", color: "slate" },
+                { quarter: "Q1 2025", title: "Enterprise Features", status: "upcoming", color: "slate" },
+                { quarter: "Q2 2025", title: "Global Availability", status: "upcoming", color: "slate" },
               ].map((milestone, index) => (
                 <motion.div
                   key={index}
@@ -674,10 +654,9 @@ export default function RustCILandingPage() {
             transition={{ duration: 0.6 }}
             viewport={{ once: true }}
           >
-            <h2 className="font-serif font-bold text-4xl lg:text-5xl mb-6">Be Part of the Revolution</h2>
+            <h2 className="font-serif font-bold text-4xl lg:text-5xl mb-6">Ready to Transform Your CI/CD?</h2>
             <p className="text-xl text-slate-300 mb-8">
-              Join us in building the future of distributed computing. Whether you're an investor or an early adopter,
-              we have a place for you.
+              Join engineering teams shipping faster with RustCI. Start your free trial today or express your interest in our waitlist.
             </p>
           </motion.div>
 
@@ -714,9 +693,9 @@ export default function RustCILandingPage() {
                     <Button
                       size="lg"
                       className="w-full bg-gradient-to-r from-cyan-400 to-cyan-600 hover:from-cyan-500 hover:to-cyan-700"
-                      onClick={() => openWaitlistForm("investor")}
+                      onClick={() => setIsWaitlistOpen(true)}
                     >
-                      Invest Early
+                      Interested? Fill the Form
                       <ArrowRight className="ml-2 h-5 w-5" />
                     </Button>
                   </motion.div>
@@ -756,9 +735,9 @@ export default function RustCILandingPage() {
                     <Button
                       size="lg"
                       className="w-full bg-gradient-to-r from-purple-400 to-purple-600 hover:from-purple-500 hover:to-purple-700"
-                      onClick={() => openWaitlistForm("early-access")}
+                      onClick={() => setIsWaitlistOpen(true)}
                     >
-                      Request Early Access
+                      Join the Waitlist
                       <ArrowRight className="ml-2 h-5 w-5" />
                     </Button>
                   </motion.div>
@@ -888,12 +867,12 @@ export default function RustCILandingPage() {
             </div>
           </div>
           <div className="border-t border-slate-700 mt-8 pt-8 text-center text-sm text-slate-400">
-            © 2025 RustCI & Valkyrie. All rights reserved. • Building the future of distributed computing.
+            © 2024 RustCI & Valkyrie. All rights reserved. • Building the future of distributed computing.
           </div>
         </div>
       </motion.footer>
 
-      <WaitlistForm isOpen={waitlistForm.isOpen} onClose={closeWaitlistForm} type={waitlistForm.type} />
+      <WaitlistForm isOpen={isWaitlistOpen} onClose={() => setIsWaitlistOpen(false)} />
     </div>
   )
 }
