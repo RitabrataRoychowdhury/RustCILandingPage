@@ -9,10 +9,9 @@ import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { Button } from '@/components/ui/button'
 import WaitlistForm from '@/components/waitlist-form'
-import AnimatedCounter from '@/components/animated-counter' // Import AnimatedCounter
-import Users from 'lucide-react/lib/Users' // Import Users icon
-import FuturisticBackground from '@/components/futuristic-background' // Import FuturisticBackground
-import RotatingGlobe from '@/components/rotating-globe' // Import RotatingGlobe
+import AnimatedCounter from '@/components/animated-counter'
+import FuturisticBackground from '@/components/futuristic-background'
+import RotatingGlobe from '@/components/rotating-globe'
 import {
   ArrowRight,
   Zap,
@@ -37,7 +36,8 @@ import {
   Github,
   Twitter,
   Linkedin,
-  Mail
+  Mail,
+  Users
 } from 'lucide-react'
 import { useInView } from 'react-intersection-observer'
 import { useScroll, useTransform } from 'framer-motion'
