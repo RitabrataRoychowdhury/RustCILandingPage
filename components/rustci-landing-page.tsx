@@ -113,8 +113,8 @@ export default function RustCILandingPage() {
           <div className="max-w-5xl mx-auto text-center">
             <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
               <Badge variant="secondary" className="mb-6 bg-cyan-400/10 text-cyan-400 border-cyan-400/30">
-                <Zap className="h-3 w-3 mr-1" />
-                HFT-Grade Performance • Production Ready
+                <Brain className="h-3 w-3 mr-1" />
+                AI-Powered • HFT-Grade Performance • Production Ready
               </Badge>
             </motion.div>
             <motion.h1
@@ -123,8 +123,8 @@ export default function RustCILandingPage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.2 }}
             >
-              CI/CD at the Speed of{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-500">Thought</span>
+              CI/CD That{" "}
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-500">Thinks For Itself</span>
             </motion.h1>
             <motion.p
               className="text-xl text-slate-300 mb-8 max-w-3xl mx-auto text-balance leading-relaxed"
@@ -132,7 +132,7 @@ export default function RustCILandingPage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.4 }}
             >
-              RustCI delivers HFT-grade pipeline execution with AI-powered self-healing. Built in Rust for teams who refuse to wait.
+              RustCI combines HFT-grade performance with 10 AI agents that write Dockerfiles, generate Helm charts, optimize pipelines, heal failures, and integrate seamlessly into Jenkins or GitHub Actions.
             </motion.p>
             <motion.div
               className="flex flex-col sm:flex-row gap-4 justify-center"
@@ -178,9 +178,9 @@ export default function RustCILandingPage() {
             transition={{ duration: 0.6 }}
             viewport={{ once: true }}
           >
-            <h2 className="font-serif font-bold text-4xl lg:text-5xl mb-6">Your CI/CD is Holding You Back</h2>
+            <h2 className="font-serif font-bold text-4xl lg:text-5xl mb-6">The CI/CD Problem Solved with AI</h2>
             <p className="text-xl text-slate-300 max-w-3xl mx-auto">
-              Jenkins takes minutes. GitHub Actions queues. Your developers wait. RustCI eliminates these bottlenecks with HFT-grade performance.
+              Your team wastes 40% of time on CI/CD maintenance. Writing Dockerfiles, managing deployments, debugging failures at 3 AM. RustCI's AI agents handle it automatically.
             </p>
           </motion.div>
 
@@ -383,6 +383,190 @@ export default function RustCILandingPage() {
               </div>
             </motion.div>
           </div>
+        </div>
+      </section>
+
+      {/* AI Agents Section */}
+      <section className="py-20 relative overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-b from-purple-900/20 via-slate-900 to-slate-900" />
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <motion.div
+            className="text-center mb-16"
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            viewport={{ once: true }}
+          >
+            <h2 className="font-serif font-bold text-4xl lg:text-5xl mb-6">10 AI Agents Working For You</h2>
+            <p className="text-xl text-slate-300 max-w-3xl mx-auto">
+              Intelligent agents that write code, generate configs, optimize performance, heal failures, and integrate seamlessly into your existing stack
+            </p>
+          </motion.div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+            {/* Analyzers */}
+            <motion.div
+              className="p-6 bg-gradient-to-br from-slate-800 to-slate-900 rounded-lg border border-cyan-400/30"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6 }}
+              viewport={{ once: true }}
+            >
+              <div className="flex items-center mb-4">
+                <Brain className="h-6 w-6 text-cyan-400 mr-3" />
+                <h3 className="font-bold text-lg text-cyan-400">Pipeline Analyzer</h3>
+              </div>
+              <p className="text-slate-300 text-sm">Detects bottlenecks, recommends parallelization, identifies optimization opportunities in real-time</p>
+            </motion.div>
+
+            <motion.div
+              className="p-6 bg-gradient-to-br from-slate-800 to-slate-900 rounded-lg border border-purple-400/30"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.1 }}
+              viewport={{ once: true }}
+            >
+              <div className="flex items-center mb-4">
+                <AlertCircle className="h-6 w-6 text-purple-400 mr-3" />
+                <h3 className="font-bold text-lg text-purple-400">Failure Diagnostician</h3>
+              </div>
+              <p className="text-slate-300 text-sm">Root cause analysis, similar failure matching, intelligent recovery suggestions</p>
+            </motion.div>
+
+            <motion.div
+              className="p-6 bg-gradient-to-br from-slate-800 to-slate-900 rounded-lg border border-green-400/30"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+              viewport={{ once: true }}
+            >
+              <div className="flex items-center mb-4">
+                <Shield className="h-6 w-6 text-green-400 mr-3" />
+                <h3 className="font-bold text-lg text-green-400">Security Scanner</h3>
+              </div>
+              <p className="text-slate-300 text-sm">Vulnerability detection, compliance enforcement, automated security policy enforcement</p>
+            </motion.div>
+
+            {/* Generators */}
+            <motion.div
+              className="p-6 bg-gradient-to-br from-slate-800 to-slate-900 rounded-lg border border-yellow-400/30"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.3 }}
+              viewport={{ once: true }}
+            >
+              <div className="flex items-center mb-4">
+                <Code className="h-6 w-6 text-yellow-400 mr-3" />
+                <h3 className="font-bold text-lg text-yellow-400">Dockerfile Writer</h3>
+              </div>
+              <p className="text-slate-300 text-sm">Multi-stage builds, language-optimized containers, security best practices automatically</p>
+            </motion.div>
+
+            <motion.div
+              className="p-6 bg-gradient-to-br from-slate-800 to-slate-900 rounded-lg border border-blue-400/30"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.4 }}
+              viewport={{ once: true }}
+            >
+              <div className="flex items-center mb-4">
+                <Wrench className="h-6 w-6 text-blue-400 mr-3" />
+                <h3 className="font-bold text-lg text-blue-400">Helm Generator</h3>
+              </div>
+              <p className="text-slate-300 text-sm">Complete Kubernetes manifests, values templates, YAML generation from your repo</p>
+            </motion.div>
+
+            <motion.div
+              className="p-6 bg-gradient-to-br from-slate-800 to-slate-900 rounded-lg border border-pink-400/30"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.5 }}
+              viewport={{ once: true }}
+            >
+              <div className="flex items-center mb-4">
+                <GitBranch className="h-6 w-6 text-pink-400 mr-3" />
+                <h3 className="font-bold text-lg text-pink-400">CI Bootstrap Agent</h3>
+              </div>
+              <p className="text-slate-300 text-sm">Auto-generates GitHub Actions workflows from repository fingerprint</p>
+            </motion.div>
+
+            {/* Optimizers */}
+            <motion.div
+              className="p-6 bg-gradient-to-br from-slate-800 to-slate-900 rounded-lg border border-orange-400/30"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.6 }}
+              viewport={{ once: true }}
+            >
+              <div className="flex items-center mb-4">
+                <TrendingUp className="h-6 w-6 text-orange-400 mr-3" />
+                <h3 className="font-bold text-lg text-orange-400">Pipeline Optimizer</h3>
+              </div>
+              <p className="text-slate-300 text-sm">Parallelization strategies, dependency optimization, resource allocation tuning</p>
+            </motion.div>
+
+            <motion.div
+              className="p-6 bg-gradient-to-br from-slate-800 to-slate-900 rounded-lg border border-cyan-400/30"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.7 }}
+              viewport={{ once: true }}
+            >
+              <div className="flex items-center mb-4">
+                <Database className="h-6 w-6 text-cyan-400 mr-3" />
+                <h3 className="font-bold text-lg text-cyan-400">Cache Optimizer</h3>
+              </div>
+              <p className="text-slate-300 text-sm">Smart layer caching, cache invalidation rules, dependency tracking</p>
+            </motion.div>
+
+            {/* Self-Healer */}
+            <motion.div
+              className="p-6 bg-gradient-to-br from-slate-800 to-slate-900 rounded-lg border border-red-400/30 lg:col-span-2 md:col-span-2"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.8 }}
+              viewport={{ once: true }}
+            >
+              <div className="flex items-center mb-4">
+                <Radio className="h-6 w-6 text-red-400 mr-3 animate-pulse" />
+                <h3 className="font-bold text-lg text-red-400">"I'll Be Back" - Self-Healer Agent</h3>
+              </div>
+              <p className="text-slate-300 text-sm">Automatic failure recovery, intelligent retry strategies, circuit breaker management, resource rebalancing</p>
+            </motion.div>
+          </div>
+
+          {/* Integration Highlights */}
+          <motion.div
+            className="bg-gradient-to-r from-slate-800 to-slate-900 rounded-lg border border-cyan-400/20 p-12 text-center"
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            viewport={{ once: true }}
+          >
+            <h3 className="font-serif font-bold text-2xl mb-6">Integrates Into Your Current Stack</h3>
+            <div className="flex flex-wrap justify-center gap-6">
+              <div className="flex flex-col items-center">
+                <Github className="h-8 w-8 text-cyan-400 mb-2" />
+                <span className="text-slate-300">GitHub Actions</span>
+              </div>
+              <div className="flex flex-col items-center">
+                <Cpu className="h-8 w-8 text-purple-400 mb-2" />
+                <span className="text-slate-300">Jenkins</span>
+              </div>
+              <div className="flex flex-col items-center">
+                <Database className="h-8 w-8 text-blue-400 mb-2" />
+                <span className="text-slate-300">Kubernetes</span>
+              </div>
+              <div className="flex flex-col items-center">
+                <Network className="h-8 w-8 text-green-400 mb-2" />
+                <span className="text-slate-300">Docker</span>
+              </div>
+              <div className="flex flex-col items-center">
+                <Lock className="h-8 w-8 text-yellow-400 mb-2" />
+                <span className="text-slate-300">Your Infrastructure</span>
+              </div>
+            </div>
+          </motion.div>
         </div>
       </section>
 
@@ -608,21 +792,20 @@ export default function RustCILandingPage() {
                   <Users className="h-12 w-12 text-purple-400 mx-auto mb-4" />
                   <h3 className="font-serif font-bold text-2xl mb-4 text-purple-400">For Developers</h3>
                   <p className="text-slate-300 mb-6">
-                    Be among the first to experience sub-100μs CI/CD and zero-copy networking. Shape the future with
-                    your feedback.
+                    Let AI agents handle your CI/CD grunt work. Write Dockerfiles, Helm charts, and workflows automatically. Fix failures before you wake up.
                   </p>
                   <ul className="text-left space-y-2 mb-6 text-sm">
                     <li className="flex items-center">
                       <Check className="h-4 w-4 text-purple-400 mr-2" />
-                      <span className="text-slate-300">Free beta access</span>
+                      <span className="text-slate-300">AI-generated Dockerfiles & Helm</span>
                     </li>
                     <li className="flex items-center">
                       <Check className="h-4 w-4 text-purple-400 mr-2" />
-                      <span className="text-slate-300">Direct feedback channel</span>
+                      <span className="text-slate-300">Self-healing pipelines</span>
                     </li>
                     <li className="flex items-center">
                       <Check className="h-4 w-4 text-purple-400 mr-2" />
-                      <span className="text-slate-300">Lifetime early adopter benefits</span>
+                      <span className="text-slate-300">40% less CI/CD maintenance</span>
                     </li>
                   </ul>
                   <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
