@@ -1,166 +1,66 @@
-"use client"
+'use client'
 
-import { Button } from "@/components/ui/button"
-import { Card, CardContent } from "@/components/ui/card"
+import { CardContent } from "@/components/ui/card"
+import { Card } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
+import { useEffect } from "react"
+import { useRef } from "react"
+import { useState } from 'react'
+import { motion } from 'framer-motion'
+import { Button } from '@/components/ui/button'
+import WaitlistForm from '@/components/waitlist-form'
+import AnimatedCounter from '@/components/animated-counter' // Import AnimatedCounter
+import Users from 'lucide-react/lib/Users' // Import Users icon
+import FuturisticBackground from '@/components/futuristic-background' // Import FuturisticBackground
+import RotatingGlobe from '@/components/rotating-globe' // Import RotatingGlobe
 import {
   ArrowRight,
   Zap,
+  Wrench,
+  AlertCircle,
+  DollarSign,
+  Brain,
   Shield,
   Cpu,
-  Clock,
-  Network,
-  Database,
-  BarChart3,
-  CheckCircle,
+  GitBranch,
   TrendingUp,
-  Users,
+  Lock,
+  Radio,
+  ChevronDown,
+  Play,
+  Check,
+  Code,
+  Clock,
+  Database,
+  Network,
+  BarChart3,
   Github,
   Twitter,
   Linkedin,
-  Mail,
-} from "lucide-react"
-import { motion, useScroll, useTransform, useInView } from "framer-motion"
-import { useRef, useState, useEffect } from "react"
-import { WaitlistForm } from "./waitlist-form"
+  Mail
+} from 'lucide-react'
+import { useInView } from 'react-intersection-observer'
+import { useScroll, useTransform } from 'framer-motion'
 
-function AnimatedCounter({
-  end,
-  duration = 2,
-  suffix = "",
-  prefix = "",
-}: { end: number | string; duration?: number; suffix?: string; prefix?: string }) {
-  const [count, setCount] = useState(0)
-  const ref = useRef(null)
-  const isInView = useInView(ref, { once: true })
 
-  useEffect(() => {
-    if (isInView && typeof end === "number") {
-      let startTime: number
-      const animate = (currentTime: number) => {
-        if (!startTime) startTime = currentTime
-        const progress = Math.min((currentTime - startTime) / (duration * 1000), 1)
-        setCount(Math.floor(progress * end))
-        if (progress < 1) {
-          requestAnimationFrame(animate)
-        }
-      }
-      requestAnimationFrame(animate)
-    }
-  }, [isInView, end, duration])
 
-  return (
-    <div ref={ref} className="text-4xl font-serif font-bold text-cyan-400 mb-2 drop-shadow-lg">
-      {prefix}
-      {typeof end === "number" ? count : end}
-      {suffix}
-    </div>
-  )
-}
 
-function FuturisticBackground() {
-  return (
-    <div className="absolute inset-0 overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-br from-slate-900 via-purple-900/20 to-slate-900" />
-
-      {/* Animated grid */}
-      <div className="absolute inset-0 opacity-20">
-        <div
-          className="absolute inset-0"
-          style={{
-            backgroundImage: `
-            linear-gradient(rgba(0, 255, 255, 0.1) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(0, 255, 255, 0.1) 1px, transparent 1px)
-          `,
-            backgroundSize: "50px 50px",
-          }}
-        />
-      </div>
-
-      {/* Floating particles */}
-      {[...Array(20)].map((_, i) => (
-        <motion.div
-          key={i}
-          className="absolute w-1 h-1 bg-cyan-400 rounded-full"
-          style={{
-            left: `${Math.random() * 100}%`,
-            top: `${Math.random() * 100}%`,
-          }}
-          animate={{
-            y: [0, -100, 0],
-            opacity: [0, 1, 0],
-          }}
-          transition={{
-            duration: 3 + Math.random() * 2,
-            repeat: Number.POSITIVE_INFINITY,
-            delay: Math.random() * 2,
-          }}
-        />
-      ))}
-
-      {/* Data streams */}
-      <svg className="absolute inset-0 w-full h-full" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="stream-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="rgba(0, 255, 255, 0)" />
-            <stop offset="50%" stopColor="rgba(0, 255, 255, 0.8)" />
-            <stop offset="100%" stopColor="rgba(0, 255, 255, 0)" />
-          </linearGradient>
-        </defs>
-        {[...Array(8)].map((_, i) => (
-          <motion.path
-            key={i}
-            d={`M${-100 + i * 150},${200 + i * 80} Q${300 + i * 100},${100 + i * 60} ${700 + i * 150},${300 + i * 40}`}
-            stroke="url(#stream-gradient)"
-            strokeWidth="3"
-            fill="none"
-            initial={{ pathLength: 0 }}
-            animate={{ pathLength: [0, 1, 0] }}
-            transition={{
-              duration: 4,
-              delay: i * 0.3,
-              repeat: Number.POSITIVE_INFINITY,
-              ease: "easeInOut",
-            }}
-          />
-        ))}
-      </svg>
-    </div>
-  )
-}
-
-function RotatingGlobe() {
-  return (
-    <motion.div
-      className="relative w-32 h-32 mx-auto mb-8"
-      animate={{ rotateY: 360 }}
-      transition={{ duration: 20, repeat: Number.POSITIVE_INFINITY, ease: "linear" }}
-    >
-      <div className="absolute inset-0 rounded-full bg-gradient-to-br from-cyan-400/20 to-purple-500/20 border border-cyan-400/30" />
-      <div className="absolute inset-2 rounded-full bg-gradient-to-br from-slate-800 to-slate-900 border border-cyan-400/20" />
-      {[...Array(6)].map((_, i) => (
-        <motion.div
-          key={i}
-          className="absolute w-1 h-1 bg-cyan-400 rounded-full"
-          style={{
-            left: `${30 + Math.cos((i * 60 * Math.PI) / 180) * 20}%`,
-            top: `${30 + Math.sin((i * 60 * Math.PI) / 180) * 20}%`,
-          }}
-          animate={{ opacity: [0.3, 1, 0.3] }}
-          transition={{ duration: 2, delay: i * 0.3, repeat: Number.POSITIVE_INFINITY }}
-        />
-      ))}
-    </motion.div>
-  )
-}
 
 export default function RustCILandingPage() {
-  const { scrollYProgress } = useScroll()
-  const y = useTransform(scrollYProgress, [0, 1], ["0%", "50%"])
   const [isWaitlistOpen, setIsWaitlistOpen] = useState(false)
+  const [activeTab, setActiveTab] = useState('valkyrie')
+  const [openFaq, setOpenFaq] = useState(null)
+
+  const fadeInUp = {
+    initial: { opacity: 0, y: 20 },
+    whileInView: { opacity: 1, y: 0 },
+    transition: { duration: 0.6 },
+    viewport: { once: true }
+  }
 
   return (
-    <div className="min-h-screen bg-slate-900 text-white">
+    <>
+      <div className="min-h-screen bg-slate-950 text-white overflow-hidden">
       <motion.header
         className="border-b border-cyan-400/20 bg-slate-900/95 backdrop-blur supports-[backdrop-filter]:bg-slate-900/60 sticky top-0 z-50"
         initial={{ y: -100 }}
@@ -317,26 +217,20 @@ export default function RustCILandingPage() {
               whileInView={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.8, delay: 0.2 }}
               viewport={{ once: true }}
+              className="text-center"
             >
-              <h3 className="font-serif font-bold text-2xl mb-6 text-cyan-400">Our Vision</h3>
-              <ul className="space-y-4">
-                <li className="flex items-start">
-                  <div className="w-2 h-2 bg-cyan-400 rounded-full mt-2 mr-3 flex-shrink-0" />
-                  <span className="text-slate-300">Sub-100μs job scheduling for instant feedback</span>
-                </li>
-                <li className="flex items-start">
-                  <div className="w-2 h-2 bg-cyan-400 rounded-full mt-2 mr-3 flex-shrink-0" />
-                  <span className="text-slate-300">Zero-copy messaging with adaptive compression</span>
-                </li>
-                <li className="flex items-start">
-                  <div className="w-2 h-2 bg-cyan-400 rounded-full mt-2 mr-3 flex-shrink-0" />
-                  <span className="text-slate-300">QoS-aware traffic management for predictable performance</span>
-                </li>
-                <li className="flex items-start">
-                  <div className="w-2 h-2 bg-cyan-400 rounded-full mt-2 mr-3 flex-shrink-0" />
-                  <span className="text-slate-300">Seamless scaling from prototype to enterprise</span>
-                </li>
-              </ul>
+              <RotatingGlobe />
+              <h4 className="font-serif font-bold text-xl mb-4">Global Reach</h4>
+              <div className="grid grid-cols-2 gap-4 text-center">
+                <div>
+                  <AnimatedCounter end={500} suffix="M+" />
+                  <div className="text-slate-400 text-sm">Developers Worldwide</div>
+                </div>
+                <div>
+                  <AnimatedCounter end={85} suffix="%" />
+                  <div className="text-slate-400 text-sm">Cloud Adoption Rate</div>
+                </div>
+              </div>
             </motion.div>
           </div>
         </div>
@@ -677,15 +571,15 @@ export default function RustCILandingPage() {
                   </p>
                   <ul className="text-left space-y-2 mb-6 text-sm">
                     <li className="flex items-center">
-                      <CheckCircle className="h-4 w-4 text-cyan-400 mr-2" />
+                      <Check className="h-4 w-4 text-cyan-400 mr-2" />
                       <span className="text-slate-300">$50B+ addressable market</span>
                     </li>
                     <li className="flex items-center">
-                      <CheckCircle className="h-4 w-4 text-cyan-400 mr-2" />
+                      <Check className="h-4 w-4 text-cyan-400 mr-2" />
                       <span className="text-slate-300">Proven technical team</span>
                     </li>
                     <li className="flex items-center">
-                      <CheckCircle className="h-4 w-4 text-cyan-400 mr-2" />
+                      <Check className="h-4 w-4 text-cyan-400 mr-2" />
                       <span className="text-slate-300">Early customer validation</span>
                     </li>
                   </ul>
@@ -719,15 +613,15 @@ export default function RustCILandingPage() {
                   </p>
                   <ul className="text-left space-y-2 mb-6 text-sm">
                     <li className="flex items-center">
-                      <CheckCircle className="h-4 w-4 text-purple-400 mr-2" />
+                      <Check className="h-4 w-4 text-purple-400 mr-2" />
                       <span className="text-slate-300">Free beta access</span>
                     </li>
                     <li className="flex items-center">
-                      <CheckCircle className="h-4 w-4 text-purple-400 mr-2" />
+                      <Check className="h-4 w-4 text-purple-400 mr-2" />
                       <span className="text-slate-300">Direct feedback channel</span>
                     </li>
                     <li className="flex items-center">
-                      <CheckCircle className="h-4 w-4 text-purple-400 mr-2" />
+                      <Check className="h-4 w-4 text-purple-400 mr-2" />
                       <span className="text-slate-300">Lifetime early adopter benefits</span>
                     </li>
                   </ul>
@@ -873,6 +767,7 @@ export default function RustCILandingPage() {
       </motion.footer>
 
       <WaitlistForm isOpen={isWaitlistOpen} onClose={() => setIsWaitlistOpen(false)} />
-    </div>
+      </div>
+    </>
   )
 }

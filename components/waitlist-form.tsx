@@ -15,7 +15,7 @@ interface WaitlistFormProps {
   onClose: () => void
 }
 
-export function WaitlistForm({ isOpen, onClose }: WaitlistFormProps) {
+function WaitlistFormComponent({ isOpen, onClose }: WaitlistFormProps) {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -200,3 +200,6 @@ export function WaitlistForm({ isOpen, onClose }: WaitlistFormProps) {
     </div>
   )
 }
+
+export { WaitlistFormComponent as WaitlistForm }
+export default WaitlistFormComponent
